@@ -18,7 +18,7 @@
 ```mermaid
 flowchart TD
     subgraph Provider ["My Vibe Infra (提供者仓库)"]
-        Skills["工程技能 Skills<br/>• best-practices (通用编程基线)<br/>• refactor (重构防线)"]
+        Skills["工程技能 Skills<br/>• best-practices (通用编程基线)<br/>• pragmatic-interaction-design (前端 GUI 交互设计)<br/>• refactor (重构防线)"]
         Commands["快捷指令 Commands<br/>• /code-review (严格评审)<br/>• /change-report (产品验收)<br/>• /session-insights (会话复盘)<br/>• /gen-agents-md (上下文生成)"]
         Agents["专属智能体 Agents<br/>• doc (技术写作专家)<br/>• test (精准测试专家)"]
         Prompts["Prompt 模板库<br/>• 单测/集成测试脚手架<br/>• Mock 隔离边界规则<br/>• 评审清单 Checklist"]
@@ -49,6 +49,7 @@ flowchart TD
 | 技能名称 | 定位说明 | 核心模块与规则 |
 | :--- | :--- | :--- |
 | **`best-practices`** | 语言无关的编程与代码质量基线，附带按场景适用的前端规则。 | • **复杂度需要依据**：为实际需求、明确契约或可信故障场景增加防御与抽象，不为假想的稳健性堆代码。<br/>• **信任边界校验**：在相应边界校验外部输入，内部遵守已建立的契约，避免重复判断或将非法数据静默兜底。<br/>• **直接表达与错误归属**：为理解与职责抽取逻辑，在能够恢复、转换或报告错误的位置处理失败。<br/>• **前端专项规则**：组件、状态、CSS 与性能规则仅在相关场景下适用。 |
+| **`pragmatic-interaction-design`** | 面向前端 GUI 的务实交互与视觉设计规范（去 AI Slop），优先尊重项目既有品牌与设计 Token。 | • **核心优先级与交互架构**：能解决问题 > 易于使用 > 好看美观；浅层导航、用合理布局简化步骤、跨页面布局与交互统一、完整交互态覆盖，仅对不可逆操作二次确认。<br/>• **文案、数据与多语言**：地道本地化、去冗余解释、统一非催促动词、清晰数据格式与输入校验，按最长文案语言设计布局且不截断 UI 控件文案。<br/>• **克制视觉红线**：单页至多 1 个主强调色与 4 种字号、满足 WCAG AA 对比度、默认扁平不嵌套卡片、遵守同心圆角。<br/>• **评审与打磨流**：内置代码库 UX/UI Review 模式与卡点 3 方案突破工作流。 |
 | **`refactor`** | 安全重构防护网。在迁移公共接口、改动状态流或调整模块切面时加载。 | • **锁定行为先于重构**：结构变更前必须补齐关键回归测试，严禁仅凭编译通过就大动结构。<br/>• **策略配置与运行时分离**：声明式配置严禁持有运行时实例或命令句柄。<br/>• **声明式优先于命令式**：同层级优先通过参数与响应式状态流转，避免黑盒抽象。<br/>• **彻底删除而非隐藏**：废弃逻辑彻底清理，严禁通过 Feature Flag 长期藏污纳垢。 |
 
 ---
@@ -99,30 +100,49 @@ flowchart TD
 my-vibe-infra/
 ├── .github/
 │   └── workflows/
-│       └── release.yml             # 基于 Semantic Release 的自动化发版流
-├── .opencode/                      # 本地 Host 工具生命周期命令
+│       └── release.yml                                  # 基于 Semantic Release 的自动化发版流
+├── .opencode/                                                    # 本地 Host 工具生命周期命令
 │   ├── commands/
-│   │   ├── vibe-add.md             # /vibe-add 指令实现
-│   │   ├── vibe-remove.md          # /vibe-remove 指令实现
-│   │   └── vibe-sync.md            # /vibe-sync 指令实现
+│   │   ├── vibe-add.md                                  # /vibe-add 指令实现
+│   │   ├── vibe-remove.md                            # /vibe-remove 指令实现
+│   │   └── vibe-sync.md                                # /vibe-sync 指令实现
 │   └── prompts/
-│       └── shared-concepts.md      # vibe-infra 核心规范公理
-├── agents/                         # 专属子智能体定义
-│   ├── doc.md                      # 技术写作专家
-│   └── test.md                     # 精准测试工程师
-├── commands/                       # 快捷指令
-│   ├── change-report.md            # 产品/QA 变更验收报告
-│   ├── code-review.md              # 严格代码评审
-│   ├── gen-agents-md.md            # 模块 AGENTS.md 生成器
-│   └── session-insights.md         # 跨 Worktree 会话洞察
-├── prompts/                        # 支撑指令与 Agent 的实战模板与规范
-│   ├── agents/                     # 单测/文档模板与清单
-│   └── commands/                   # 指令辅助参考
-├── skills/                         # 领域工程技能
-│   ├── best-practices/             # 通用编程基线与前端专项规则
-│   └── refactor/                   # 重构安全防线
-├── vibe.json                       # Provider 规范清单（声明导出的资产）
-└── vibe.lock                       # 依赖上游 Base 的极简语义锁
+│       └── shared-concepts.md          # vibe-infra 核心规范公理
+├── agents/                             # 专属子智能体定义
+│   ├── doc.md                          # 技术写作专家
+│   └── test.md                         # 精准测试工程师
+├── commands/                           # 快捷指令
+│   ├── change-report.md                # 产品/QA 变更验收报告
+│   ├── code-review.md                  # 严格代码评审
+│   ├── gen-agents-md.md                # 模块 AGENTS.md 生成器
+│   └── session-insights.md             # 跨 Worktree 会话洞察
+├── prompts/                            # 支撑指令与 Agent 的实战模板与规范
+│   ├── agents/                         # 单测/文档模板与清单
+│   └── commands/                       # 指令辅助参考
+├── skills/                             # 领域工程技能
+│   ├── best-practices/                 # 通用编程基线与前端专项规则
+│   ├── pragmatic-interaction-design/   # 前端 GUI 交互与视觉设计规范（去 AI Slop）
+│   └── refactor/                       # 重构安全防线
+├── vibe.json                           # Provider 规范清单（声明导出的资产）
+└── vibe.lock                           # 依赖上游 Base 的极简语义锁
+│       └── shared-concepts.md          # vibe-infra 核心规范公理
+├── agents/                             # 专属子智能体定义
+│   ├── doc.md                          # 技术写作专家
+│   └── test.md                         # 精准测试工程师
+├── commands/                           # 快捷指令
+│   ├── change-report.md                # 产品/QA 变更验收报告
+│   ├── code-review.md                  # 严格代码评审
+│   ├── gen-agents-md.md                # 模块 AGENTS.md 生成器
+│   └── session-insights.md             # 跨 Worktree 会话洞察
+├── prompts/                            # 支撑指令与 Agent 的实战模板与规范
+│   ├── agents/                         # 单测/文档模板与清单
+│   └── commands/                       # 指令辅助参考
+├── skills/                             # 领域工程技能
+│   ├── best-practices/                 # 通用编程基线与前端专项规则
+│   ├── pragmatic-interaction-design/   # 前端 GUI 交互与视觉设计规范（去 AI Slop）
+│   └── refactor/                       # 重构安全防线
+├── vibe.json                           # Provider 规范清单（声明导出的资产）
+└── vibe.lock                           # 依赖上游 Base 的极简语义锁
 ```
 
 ---

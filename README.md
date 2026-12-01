@@ -18,7 +18,7 @@
 ```mermaid
 flowchart TD
     subgraph Provider ["My Vibe Infra (Provider)"]
-        Skills["Skills<br/>• best-practices (Programming Baseline)<br/>• refactor"]
+        Skills["Skills<br/>• best-practices (Programming Baseline)<br/>• pragmatic-interaction-design (Frontend GUI)<br/>• refactor"]
         Commands["Commands<br/>• /code-review<br/>• /change-report<br/>• /session-insights<br/>• /gen-agents-md"]
         Agents["Specialized Agents<br/>• doc (Tech Writing)<br/>• test (Contract Testing)"]
         Prompts["Prompts & Templates<br/>• Scaffolds, Checklists<br/>• Mock Boundaries"]
@@ -49,6 +49,7 @@ Skills provide deep contextual guardrails loaded dynamically during coding, rest
 | Skill | Description | Key Modules & Rules |
 | :--- | :--- | :--- |
 | **`best-practices`** | Language-independent programming and code quality baseline, with scoped frontend rules. | • **Justified Complexity**: Add defenses and abstractions for actual requirements, contracts, or credible failure modes—not hypothetical robustness.<br/>• **Trust Boundaries**: Validate external input at the relevant boundary; honor established internal contracts without repeated checks or silent fallback on invalid data.<br/>• **Direct Logic & Error Ownership**: Extract for real clarity or responsibility; handle errors where recovery, translation, or reporting belongs.<br/>• **Frontend Extensions**: Apply component, state, CSS, and performance rules only where relevant. |
+| **`pragmatic-interaction-design`** | Frontend GUI interaction and visual design guardrails (Anti-AI-Slop), respecting local brand tokens. | • **Priority & Flows**: Solves the problem > Easy to use > Visually refined; shallow hierarchy, layout-driven flow simplification, cross-page structural consistency, complete UI states, and confirmations only for irreversible actions.<br/>• **Copy, Data & i18n**: Idiomatic localization, zero redundant copy, consistent non-pushy verbs, accurate formatting/validation, and resilient layouts for the longest language without truncating UI chrome.<br/>• **Visual Restraint**: Max 1 primary accent and 4 font sizes per view, WCAG AA contrast, flat surfaces without nested cards, and concentric border radii.<br/>• **Review & Polish**: Structured codebase UX/UI review mode and 3-option unblocking workflow for visual iteration. |
 | **`refactor`** | Guardrails for safe structural refactoring, migrations, and seam restructuring. | • **Behavior Lock**: Lock behavior with regression tests before moving code.<br/>• **Policy vs. Runtime**: Keep configuration declarative; avoid runtime capability leaks.<br/>• **Declarative Over Imperative**: Prefer top-down data flow; avoid speculative abstractions.<br/>• **Delete Before Toggle**: Eliminate dead paths instead of masking them behind feature flags. |
 
 ---
@@ -99,30 +100,31 @@ Structured templates and normative references supporting agents and commands:
 my-vibe-infra/
 ├── .github/
 │   └── workflows/
-│       └── release.yml             # Semantic Release automated publishing workflow
-├── .opencode/                      # Local harness integration commands
+│       └── release.yml                 # Semantic Release automated publishing workflow
+├── .opencode/                          # Local harness integration commands
 │   ├── commands/
-│   │   ├── vibe-add.md             # /vibe-add implementation
-│   │   ├── vibe-remove.md          # /vibe-remove implementation
-│   │   └── vibe-sync.md            # /vibe-sync implementation
+│   │   ├── vibe-add.md                 # /vibe-add implementation
+│   │   ├── vibe-remove.md              # /vibe-remove implementation
+│   │   └── vibe-sync.md                # /vibe-sync implementation
 │   └── prompts/
-│       └── shared-concepts.md      # Core normative axioms of vibe-infra
-├── agents/                         # Specialized Agent definitions
-│   ├── doc.md                      # Technical documentation specialist
-│   └── test.md                     # Testing specialist
-├── commands/                       # Slash command definitions
-│   ├── change-report.md            # Change acceptance report for PM/QA
-│   ├── code-review.md              # Linus-style strict code review
-│   ├── gen-agents-md.md            # Directory-level AGENTS.md generator
-│   └── session-insights.md         # Multi-worktree session analysis
-├── prompts/                        # Supporting references and templates
-│   ├── agents/                     # Test & doc templates and checklists
-│   └── commands/                   # Command prompt references
-├── skills/                         # Domain knowledge skills
-│   ├── best-practices/             # General programming baseline and frontend extensions
-│   └── refactor/                   # Structural refactoring guardrails
-├── vibe.json                       # Provider manifest declaring exported assets
-└── vibe.lock                       # Semantic lockfile tracking upstream base
+│       └── shared-concepts.md          # Core normative axioms of vibe-infra
+├── agents/                             # Specialized Agent definitions
+│   ├── doc.md                          # Technical documentation specialist
+│   └── test.md                         # Testing specialist
+├── commands/                           # Slash command definitions
+│   ├── change-report.md                # Change acceptance report for PM/QA
+│   ├── code-review.md                  # Linus-style strict code review
+│   ├── gen-agents-md.md                # Directory-level AGENTS.md generator
+│   └── session-insights.md             # Multi-worktree session analysis
+├── prompts/                            # Supporting references and templates
+│   ├── agents/                         # Test & doc templates and checklists
+│   └── commands/                       # Command prompt references
+├── skills/                             # Domain knowledge skills
+│   ├── best-practices/                 # General programming baseline and frontend extensions
+│   ├── pragmatic-interaction-design/   # Frontend GUI interaction & visual design guardrails
+│   └── refactor/                       # Structural refactoring guardrails
+├── vibe.json                           # Provider manifest declaring exported assets
+└── vibe.lock                           # Semantic lockfile tracking upstream base
 ```
 
 ---
