@@ -20,7 +20,7 @@ flowchart TD
     subgraph Provider ["My Vibe Infra (Provider)"]
         Skills["Skills<br/>• best-practices (Programming Baseline)<br/>• pragmatic-interaction-design (Frontend GUI)<br/>• refactor"]
         Commands["Commands<br/>• /code-review<br/>• /change-report<br/>• /session-insights<br/>• /gen-agents-md"]
-        Agents["Specialized Agents<br/>• doc (Tech Writing)<br/>• test (Contract Testing)"]
+        Agents["Specialized Agents<br/>• code-review (Read-Only Review)<br/>• doc (Tech Writing)<br/>• test (Contract Testing)"]
         Prompts["Prompts & Templates<br/>• Scaffolds, Checklists<br/>• Mock Boundaries"]
     end
 
@@ -71,6 +71,12 @@ Executable agent prompts enabling standardized engineering workflows:
 
 Custom AI personas configured with specialized system prompts, tool permissions, and scoped responsibilities:
 
+- **`code-review` (Read-Only Code Review Specialist)**:
+  - **Scope**: Independently verifies requirement completeness, architecture flow, code quality, structural health, and risk-matched verification in place of main-agent self-review.
+  - **Principles**:
+    - **Read-Only & Evidence-Driven**: Never modifies files, installs dependencies, or trusts a prior "done" conclusion without reading code and running checks.
+    - **Architecture & Dependencies**: Traces end-to-end flows beyond the diff and includes a scoped Mermaid `flowchart` dependency diagram when modules, services, or state flows change.
+    - **On-Demand Depth**: Pairs with `best-practices`, `refactor`, `pragmatic-interaction-design`, optional `deslop-please` structural checks, and `prompts/agents/code-review/references/`.
 - **`doc` (Documentation Specialist)**:
   - **Scope**: Handles technical documentation, architecture overviews, user feedback reports, and review feedback reports.
   - **Principles**: Concise English, max 3 heading levels, strict table alignment, zero fluff writing.
@@ -88,6 +94,7 @@ Custom AI personas configured with specialized system prompts, tool permissions,
 
 Structured templates and normative references supporting agents and commands:
 
+- `prompts/agents/code-review/`: Code quality proof boundaries, optional `deslop-please` structural mapping, and review report contract.
 - `prompts/agents/test/`: Ready-to-use test templates (`component-test-template.ts`, `logic-test-template.ts`, `util-test-template.ts`, `integration-test-template.ts`), mock boundary rules, and review checklists.
 - `prompts/agents/doc/`: Templates for feedback reports, review reports, and technical documentation rules.
 - `prompts/commands/gen-agents-md/`: Templates and formatting specifications for generating directory-level `AGENTS.md`.
@@ -109,6 +116,7 @@ my-vibe-infra/
 │   └── prompts/
 │       └── shared-concepts.md          # Core normative axioms of vibe-infra
 ├── agents/                             # Specialized Agent definitions
+│   ├── code-review.md                  # Read-only code review specialist
 │   ├── doc.md                          # Technical documentation specialist
 │   └── test.md                         # Testing specialist
 ├── commands/                           # Slash command definitions

@@ -20,7 +20,7 @@ flowchart TD
     subgraph Provider ["My Vibe Infra (提供者仓库)"]
         Skills["工程技能 Skills<br/>• best-practices (通用编程基线)<br/>• pragmatic-interaction-design (前端 GUI 交互设计)<br/>• refactor (重构防线)"]
         Commands["快捷指令 Commands<br/>• /code-review (严格评审)<br/>• /change-report (产品验收)<br/>• /session-insights (会话复盘)<br/>• /gen-agents-md (上下文生成)"]
-        Agents["专属智能体 Agents<br/>• doc (技术写作专家)<br/>• test (精准测试专家)"]
+        Agents["专属智能体 Agents<br/>• code-review (只读代码评审)<br/>• doc (技术写作专家)<br/>• test (精准测试专家)"]
         Prompts["Prompt 模板库<br/>• 单测/集成测试脚手架<br/>• Mock 隔离边界规则<br/>• 评审清单 Checklist"]
     end
 
@@ -71,6 +71,12 @@ flowchart TD
 
 内置具备独立上下文与针对性系统指令的专用智能体配置：
 
+- **`code-review`（只读代码评审专家）**：
+  - **职责**：在实现与验证后主动调用，独立核验需求完整性、架构调用流、代码质量、结构健康与风险匹配的最小验证，替代主 Agent 重复自审。
+  - **核心准则**：
+    - **只读且证据驱动**：严禁修改代码或安装依赖，不采信主 Agent 的“已完成”结论。
+    - **架构与依赖图**：沿端到端链路追踪并按需输出评审范围内的 Mermaid `flowchart` 架构依赖图。
+    - **按需加载**：联动 `best-practices`、`refactor`、`pragmatic-interaction-design`、可选 `deslop-please` 结构检查与 `prompts/agents/code-review/references/`。
 - **`doc`（技术写作专家）**：
   - **职责**：编写用户反馈报告、评审反馈总结、系统技术文档与模块知识库。
   - **核心准则**：规范英文输出、最多 3 级标题、表格严谨对齐、完全去修饰词（No fluff writing）。
@@ -88,6 +94,7 @@ flowchart TD
 
 提供与 Agent、Command 深度绑定的规范、模板与示例：
 
+- `prompts/agents/code-review/`：代码质量判定边界、可选 `deslop-please` 结构映射与评审报告契约。
 - `prompts/agents/test/`：组件测试、逻辑测试、工具函数测试与集成测试的标准化模板（TypeScript），以及 Mock 边界规则与评审 Checklist。
 - `prompts/agents/doc/`：反馈报告与评审报告标准模板。
 - `prompts/commands/gen-agents-md/`：`AGENTS.md` 生成规范与结构模板。
@@ -109,6 +116,7 @@ my-vibe-infra/
 │   └── prompts/
 │       └── shared-concepts.md          # vibe-infra 核心规范公理
 ├── agents/                             # 专属子智能体定义
+│   ├── code-review.md                  # 只读代码评审专家
 │   ├── doc.md                          # 技术写作专家
 │   └── test.md                         # 精准测试工程师
 ├── commands/                           # 快捷指令
@@ -127,6 +135,7 @@ my-vibe-infra/
 └── vibe.lock                           # 依赖上游 Base 的极简语义锁
 │       └── shared-concepts.md          # vibe-infra 核心规范公理
 ├── agents/                             # 专属子智能体定义
+│   ├── code-review.md                  # 只读代码评审专家
 │   ├── doc.md                          # 技术写作专家
 │   └── test.md                         # 精准测试工程师
 ├── commands/                           # 快捷指令
