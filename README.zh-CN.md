@@ -13,29 +13,29 @@
 
 ## 概述
 
-`my-vibe-infra` 是遵循 [vibe-infra](https://github.com/seho-dev/vibe-infra) 规范的 **AI 基础设施提供者仓库**（`role: "provider"`）。该仓库面向现代企业级软件研发场景，沉淀并分发可直接驱动 AI 编程助手（Claude Code、OpenCode、Antigravity、Cursor 等）的工程能力资产，包含领域技能（Skills）、快捷指令（Commands）、专业子智能体（Subagents）与实战测试/文档模板（Prompts）。
+`my-vibe-infra` 是遵循 [vibe-infra](https://github.com/seho-dev/vibe-infra) 规范的 **AI 基础设施提供者仓库**（`role: "provider"`）。该仓库面向现代软件研发场景，沉淀并分发可直接驱动 AI 编程助手（Claude Code、OpenCode、Antigravity、Cursor 等）的工程能力资产，包含领域技能（Skills）、快捷指令（Commands）、专业子智能体（Agents）与实战测试/文档模板（Prompts）。
 
 ```mermaid
 flowchart TD
     subgraph Provider ["My Vibe Infra (提供者仓库)"]
         Skills["工程技能 Skills<br/>• best-practices (通用编程基线)<br/>• pragmatic-interaction-design (前端 GUI 交互设计)<br/>• refactor (重构防线)"]
         Commands["快捷指令 Commands<br/>• /code-review (严格评审)<br/>• /change-report (产品验收)<br/>• /session-insights (会话复盘)<br/>• /gen-agents-md (上下文生成)"]
-        Agents["专属智能体 Agents<br/>• code-review (只读代码评审)<br/>• doc (技术写作专家)<br/>• test (精准测试专家)"]
-        Prompts["Prompt 模板库<br/>• 单测/集成测试脚手架<br/>• Mock 隔离边界规则<br/>• 评审清单 Checklist"]
+        Agents["专属智能体 Agents<br/>• code-review (只读代码评审)<br/>• doc (技术写作专家)<br/>• test (前端测试专家)"]
+        Prompts["关联 Prompt 模板库<br/>• 单测/集成测试脚手架<br/>• Mock 隔离边界规则<br/>• 评审清单 Checklist"]
     end
 
     subgraph Base ["Base Infra 上游基线"]
-        VibeBase["seho-dev/vibe-infra<br/>(提供 vibe-sync, vibe-add, vibe-remove 协议)"]
+        VibeBase["seho-dev/vibe-infra<br/>(通用安装协议与 vibe-add/sync/remove)"]
     end
 
     subgraph Consumers ["下游业务工程 (Consumers)"]
         EngApp1["Web 应用工程"]
         EngApp2["小程序 / 移动端应用"]
-        EngApp3["全栈 Monorepo 仓库"]
+        EngApp3["后端 / 全栈 Monorepo"]
     end
 
-    VibeBase -->|"继承基础协议"| Provider
-    Provider -->|"/vibe-add 或 /vibe-sync"| Consumers
+    VibeBase -->|"通用生命周期协议"| Consumers
+    Provider -->|"按需选择能力 + Tagged README"| Consumers
 ```
 
 ---
@@ -80,8 +80,8 @@ flowchart TD
 - **`doc`（技术写作专家）**：
   - **职责**：编写用户反馈报告、评审反馈总结、系统技术文档与模块知识库。
   - **核心准则**：规范英文输出、最多 3 级标题、表格严谨对齐、完全去修饰词（No fluff writing）。
-- **`test`（精准测试工程师）**：
-  - **职责**：针对业务模块、纯函数、组件交互与跨模块协同生成完备的自动化测试。
+- **`test`（前端精准测试工程师）**：
+  - **职责**：针对前端业务模块、纯函数、组件交互与跨模块协同生成完备的自动化测试。
   - **核心准则**：
     - **极简且具表达力**：写能守护核心业务契约的最小化测试用例。
     - **测试行为而非实现细节**：严禁断言纯视觉样式、DOM 嵌套层级或静态文案。
@@ -90,13 +90,13 @@ flowchart TD
 
 ---
 
-### 4. 规范模板库（`prompts/`）
+### 4. 配套模板库（`prompts/`）
 
-提供与 Agent、Command 深度绑定的规范、模板与示例：
+与对应 Agent、Command 自动绑定的实战模板与规范（安装或卸载对应能力时自动随同增删）：
 
 - `prompts/agents/code-review/`：代码质量判定边界、可选 `deslop-please` 结构映射与评审报告契约。
-- `prompts/agents/test/`：组件测试、逻辑测试、工具函数测试与集成测试的标准化模板（TypeScript），以及 Mock 边界规则与评审 Checklist。
-- `prompts/agents/doc/`：反馈报告与评审报告标准模板。
+- `prompts/agents/test/`：组件测试、逻辑测试、工具函数测试与集成测试的标准模板与示例（TypeScript），以及 Mock 边界规则与评审 Checklist。
+- `prompts/agents/doc/`：反馈报告与评审报告标准模板及通用文档规范。
 - `prompts/commands/gen-agents-md/`：`AGENTS.md` 生成规范与结构模板。
 
 ---
@@ -107,93 +107,63 @@ flowchart TD
 my-vibe-infra/
 ├── .github/
 │   └── workflows/
-│       └── release.yml                                  # 基于 Semantic Release 的自动化发版流
-├── .opencode/                                                    # 本地 Host 工具生命周期命令
+│       └── release.yml                 # 基于 Semantic Release 的自动化发版流
+├── .opencode/                          # 本地宿主 Base 工具链（不对外导出）
 │   ├── commands/
-│   │   ├── vibe-add.md                                  # /vibe-add 指令实现
-│   │   ├── vibe-remove.md                            # /vibe-remove 指令实现
-│   │   └── vibe-sync.md                                # /vibe-sync 指令实现
+│   │   ├── vibe-add.md                 # /vibe-add 指令实现
+│   │   ├── vibe-remove.md              # /vibe-remove 指令实现
+│   │   └── vibe-sync.md                # /vibe-sync 指令实现
 │   └── prompts/
 │       └── shared-concepts.md          # vibe-infra 核心规范公理
-├── agents/                             # 专属子智能体定义
+├── agents/                             # 对外导出的专属子智能体定义
 │   ├── code-review.md                  # 只读代码评审专家
 │   ├── doc.md                          # 技术写作专家
-│   └── test.md                         # 精准测试工程师
-├── commands/                           # 快捷指令
+│   └── test.md                         # 前端精准测试工程师
+├── commands/                           # 对外导出的快捷指令
 │   ├── change-report.md                # 产品/QA 变更验收报告
 │   ├── code-review.md                  # 严格代码评审
 │   ├── gen-agents-md.md                # 模块 AGENTS.md 生成器
 │   └── session-insights.md             # 跨 Worktree 会话洞察
-├── prompts/                            # 支撑指令与 Agent 的实战模板与规范
-│   ├── agents/                         # 单测/文档模板与清单
-│   └── commands/                       # 指令辅助参考
-├── skills/                             # 领域工程技能
+├── prompts/                            # 对外导出的配套模板与规范
+│   ├── agents/                         # 绑定至 agents/code-review.md、doc.md 与 test.md
+│   └── commands/                       # 绑定至 commands/gen-agents-md.md
+├── skills/                             # 对外导出的领域工程技能
 │   ├── best-practices/                 # 通用编程基线与前端专项规则
 │   ├── pragmatic-interaction-design/   # 前端 GUI 交互与视觉设计规范（去 AI Slop）
 │   └── refactor/                       # 重构安全防线
-├── vibe.json                           # Provider 规范清单（声明导出的资产）
-└── vibe.lock                           # 依赖上游 Base 的极简语义锁
-│       └── shared-concepts.md          # vibe-infra 核心规范公理
-├── agents/                             # 专属子智能体定义
-│   ├── code-review.md                  # 只读代码评审专家
-│   ├── doc.md                          # 技术写作专家
-│   └── test.md                         # 精准测试工程师
-├── commands/                           # 快捷指令
-│   ├── change-report.md                # 产品/QA 变更验收报告
-│   ├── code-review.md                  # 严格代码评审
-│   ├── gen-agents-md.md                # 模块 AGENTS.md 生成器
-│   └── session-insights.md             # 跨 Worktree 会话洞察
-├── prompts/                            # 支撑指令与 Agent 的实战模板与规范
-│   ├── agents/                         # 单测/文档模板与清单
-│   └── commands/                       # 指令辅助参考
-├── skills/                             # 领域工程技能
-│   ├── best-practices/                 # 通用编程基线与前端专项规则
-│   ├── pragmatic-interaction-design/   # 前端 GUI 交互与视觉设计规范（去 AI Slop）
-│   └── refactor/                       # 重构安全防线
-├── vibe.json                           # Provider 规范清单（声明导出的资产）
-└── vibe.lock                           # 依赖上游 Base 的极简语义锁
+├── vibe.json                           # Provider 规范清单（声明导出资产）
+└── vibe.lock                           # 依赖上游 Base 的语义锁
 ```
 
 ---
 
 ## 接入与消费指南
 
-### 方式一：在已接入 vibe-infra 的工程中使用 `/vibe-add`
+### 方式一：已接入 `vibe-infra` 的工程（`/vibe-add`）
 
-直接在终端或 AI 对话框中执行：
+直接在 AI 编程助手中执行：
 
 ```bash
 /vibe-add https://github.com/seho-dev/my-vibe-infra
 ```
 
-AI 引擎将自动执行：
-1. 依赖来源与 Prompt 内容的供应链安全审计；
-2. 摄取本仓库对应 Tag 的 `README.md` 进行背景认知注入；
-3. 将包含的 Skills、Commands、Prompts 语义融合到本地 AI 编程工具的原生目录中；
-4. 登记 `vibe.json` 依赖项并在 `vibe.lock` 中锁定具体 Commit 与 Tag。
+### 方式二：全新工程一键接入（无需预先安装 Base）
 
-### 方式二：通过自然语言引导 AI 助手接入
-
-在 Claude Code、OpenCode 或其他支持的 Agent 工具中发送以下提示词（**内置 Base Infra 依赖自愈检测**，即使在未接入基线的新项目中也能一键自动补全全部基础设施）：
+即使当前项目从未接入过 `vibe-infra`，只需向 Claude Code、OpenCode、Cursor、Antigravity 或 Codex 发送一行提示词：
 
 ```markdown
-请按照 vibe-infra 规范，将 https://github.com/seho-dev/my-vibe-infra 作为基础设施依赖引入到当前工程中：
-
-1. 【前置 Base Infra 依赖自愈】：
-   检查当前工程是否已接入底层 Base Infra（判断根目录 vibe.json 中 infrastructures 是否包含 base，或 AI 原生目录是否存在 vibe-sync 等生命周期指令）。
-   - 若未接入 Base Infra：请优先访问 https://github.com/seho-dev/vibe-infra，解析其最新稳定 Git Tag，阅读 Tag README 建立认知，将其核心指令（commands/vibe-add.md、vibe-sync.md、vibe-remove.md）与公理（prompts/shared-concepts.md）安装到当前工程的 AI 工具原生配置目录下，并在根目录创建/更新 vibe.json（role: "consumer"，base 声明为 version: "latest"）及 vibe.lock。
-2. 【解析目标 Infra】：校验 https://github.com/seho-dev/my-vibe-infra 根目录是否存在合法的 vibe.json 清单，解析其最新的稳定 Git Tag。
-3. 【认知背景注入】：摄取该 Tag 对应的 README.md 建立认知背景（仅作上下文记忆，不得落盘写入项目）。
-4. 【供应链安全审计】：对引入的 commands/、skills/、prompts/ 进行供应链安全审计。
-5. 【扁平化语义融合】：将工程技能（skills/）、业务指令（commands/）与规范模板（prompts/）扁平化语义融合到当前工程对应的 AI 工具原生配置目录下。
-6. 【依赖清单与版本锁定】：在根目录 vibe.json 的 infrastructures 中注册当前依赖（"seho-vibe-infra"，version: "latest"），并在 vibe.lock 记录锁定的 tag 和 commit SHA。
-7. 【结果输出】：输出完整的接入结果报告（包含已补齐的 Base 指令与已注入的工程能力）。
-8. 【推荐外部工具引导】：检查宿主环境是否已安装 `codegraph` 工具（可通过终端 `which codegraph` 探测）。若未就绪，在执行报告的“推荐后续步骤”中提示开发者：建议运行 `npm install -g @colbymchenry/codegraph && codegraph install -y` 并在工程根目录执行 `codegraph init`，以解锁 AST 级别的跨文件调用拓扑分析与精准代码检索能力。
+请严格按照 https://github.com/seho-dev/vibe-infra/blob/main/lifecycle/install.md 将 https://github.com/seho-dev/my-vibe-infra 安装到当前工程。
 ```
+
+`vibe-infra` 通用协议将自动完成完整闭环：
+1. 若工程尚未安装 `base`（`seho-dev/vibe-infra`），自动优先补全 Base 生命周期指令；
+2. 对目标仓库资产进行供应链安全审查，并读取本仓库对应 Tag 的 `README.md` 与资产 frontmatter 描述；
+3. 展示带描述与技术栈推荐的 Skills / Commands / Agents 清单，交由你按需选择（配套 `prompts/` 自动随同增删）；
+4. 平铺融合至本地宿主目录，只读探测 README 推荐的配套工具（如 `codegraph`），更新 `vibe.json` 与 `vibe.lock`，并在报告中附上对应 Tag 的 `README.md` 链接。
 
 ### 方式三：声明式清单配置（`vibe.json`）
 
-在业务消费端工程根目录的 `vibe.json` 中声明：
+在消费端工程根目录的 `vibe.json` 中声明（可按需附加 `includes` 或 `excludes`）：
 
 ```json
 {
@@ -212,7 +182,7 @@ AI 引擎将自动执行：
 }
 ```
 
-随后通过 `/vibe-sync` 指令完成资产同步。
+随后执行 `/vibe-sync` 同步资产（完整阅读 Release Notes，并在上游新增能力时交由你选择）。
 
 ---
 
@@ -231,7 +201,7 @@ AI 引擎将自动执行：
 
 ## 提供者维护与开发
 
-作为规范提供者仓库（`role: "provider"`），本项目直接在根目录维护各模块资产。
+作为规范提供者仓库（`role: "provider"`），本仓库在根目录平铺维护对外导出的资产（`agents/`、`commands/`、`prompts/`、`skills/`），而上游 Base Infra 的生命周期命令干净地存放在本地宿主目录（`.opencode/`）中。
 
 ### 同步上游 Base Infra 更新
 
@@ -241,20 +211,21 @@ AI 引擎将自动执行：
 /vibe-sync
 ```
 
-Agent 会自动时序遍历中间版本的 Release Notes 与 Changelog，进行供应链安全审查，并将更新融合至根目录资产，同时保障本仓库的本地定制内容不受破坏。
+Agent 会完整阅读升级区间内的全部 Release Notes、执行供应链安全审查，并更新本地宿主目录中的 Base 指令，不会污染根目录对外导出的资产。
 
 ### 自动化发版流程
 
-仓库配置了基于 GitHub Actions 的 [semantic-release](https://github.com/semantic-release/semantic-release) 自动化发版流程（见 `.github/workflows/release.yml`）。当合并包含符合 Conventional Commits 规范（`feat:`, `fix:`, `perf:` 等）的提交至 `main` 分支时，将自动分析版本号、生成 Release Notes 并打上对应的 Git Tag。
+仓库配置了基于 GitHub Actions 的 [semantic-release](https://github.com/semantic-release/semantic-release) 自动化发版流程（见 `.github/workflows/release.yml`）。向 `main` 分支推送以 `release` / `Release` 开头的提交，或手动触发 `workflow_dispatch`（支持 `dry_run: true` 预览）即可自动计算版本号、生成 Release Notes 并发布 GitHub Release，为下游 `/vibe-sync` 升级提供完整上下文。
 
 ---
 
 ## 规范公理与协议
 
-本仓库严格遵循 [prompts/shared-concepts.md](.opencode/prompts/shared-concepts.md) 中定义的工程公理：
-- **认知注入边界**：Tagged README 仅供 Agent 执行期记忆加载，严禁落盘拷贝至下游工程。
-- **扁平化语义融合**：杜绝多层深层嵌套，同名文件以业务意图优先进行智能合并。
-- **供应链安全前置**：严禁隐式凭据提取、未经授权的网络外发或危险 Shell 执行。
+本仓库遵循 [seho-dev/vibe-infra](https://github.com/seho-dev/vibe-infra)（[shared-concepts.md](https://github.com/seho-dev/vibe-infra/blob/main/prompts/shared-concepts.md)）定义的规范：
+- **Base 优先与零冗余样板**：通用安装与生命周期逻辑由 `vibe-infra` 统一承载；本仓库直接通过 `README.md` 与 frontmatter 描述驱动能力选择与配套工具推荐，无需维护重复的生命周期提示文件。
+- **交互式按需选择**：每个 Skill、Command、Agent 均携带 frontmatter `description`，方便下游按技术栈按需引入。
+- **扁平语义融合与本地优先**：零嵌套目录污染，消费端本地定制始终高于上游默认规则。
+- **供应链安全前置**：接入资产与升级 Diff 均强制前置安全审查。
 
 ---
 

@@ -20,22 +20,22 @@ flowchart TD
     subgraph Provider ["My Vibe Infra (Provider)"]
         Skills["Skills<br/>• best-practices (Programming Baseline)<br/>• pragmatic-interaction-design (Frontend GUI)<br/>• refactor"]
         Commands["Commands<br/>• /code-review<br/>• /change-report<br/>• /session-insights<br/>• /gen-agents-md"]
-        Agents["Specialized Agents<br/>• code-review (Read-Only Review)<br/>• doc (Tech Writing)<br/>• test (Contract Testing)"]
-        Prompts["Prompts & Templates<br/>• Scaffolds, Checklists<br/>• Mock Boundaries"]
+        Agents["Specialized Agents<br/>• code-review (Read-Only Review)<br/>• doc (Tech Writing)<br/>• test (Frontend Testing)"]
+        Prompts["Bound Prompts & Templates<br/>• Scaffolds, Checklists<br/>• Mock Boundaries"]
     end
 
     subgraph Base ["Base Infra Upstream"]
-        VibeBase["seho-dev/vibe-infra<br/>(vibe-sync, vibe-add, vibe-remove)"]
+        VibeBase["seho-dev/vibe-infra<br/>(Universal install, vibe-add, vibe-sync, vibe-remove)"]
     end
 
     subgraph Consumers ["Downstream Workspaces (Consumers)"]
         EngApp1["Web Applications"]
         EngApp2["Mobile / Mini-Programs"]
-        EngApp3["Fullstack Monorepos"]
+        EngApp3["Backend / Fullstack Monorepos"]
     end
 
-    VibeBase -->|"Inherited Protocols"| Provider
-    Provider -->|"/vibe-add or /vibe-sync"| Consumers
+    VibeBase -->|"Universal Lifecycle Protocol"| Consumers
+    Provider -->|"Selective Capabilities + Tagged README"| Consumers
 ```
 
 ---
@@ -80,8 +80,8 @@ Custom AI personas configured with specialized system prompts, tool permissions,
 - **`doc` (Documentation Specialist)**:
   - **Scope**: Handles technical documentation, architecture overviews, user feedback reports, and review feedback reports.
   - **Principles**: Concise English, max 3 heading levels, strict table alignment, zero fluff writing.
-- **`test` (Testing Specialist)**:
-  - **Scope**: Authors unit, logic, component, and integration tests across web and Node applications.
+- **`test` (Frontend Testing Specialist)**:
+  - **Scope**: Authors unit, logic, component, and integration tests for frontend web applications.
   - **Principles**:
     - **Minimal & Expressive**: Smallest tests that protect real business contracts.
     - **Test Behavior, Not Implementation**: No cosmetic assertions (CSS classes, DOM depth, static copy).
@@ -90,12 +90,12 @@ Custom AI personas configured with specialized system prompts, tool permissions,
 
 ---
 
-### 4. Prompts & Scaffolding (`prompts/`)
+### 4. Supporting Prompts & Scaffolding (`prompts/`)
 
-Structured templates and normative references supporting agents and commands:
+Structured templates and normative references automatically bound to their parent agents and commands (co-selected and co-removed automatically):
 
 - `prompts/agents/code-review/`: Code quality proof boundaries, optional `deslop-please` structural mapping, and review report contract.
-- `prompts/agents/test/`: Ready-to-use test templates (`component-test-template.ts`, `logic-test-template.ts`, `util-test-template.ts`, `integration-test-template.ts`), mock boundary rules, and review checklists.
+- `prompts/agents/test/`: Ready-to-use test templates (`component-test-template.ts`, `logic-test-template.ts`, `util-test-template.ts`, `integration-test-template.ts`), examples, mock boundary rules, and review checklists.
 - `prompts/agents/doc/`: Templates for feedback reports, review reports, and technical documentation rules.
 - `prompts/commands/gen-agents-md/`: Templates and formatting specifications for generating directory-level `AGENTS.md`.
 
@@ -108,73 +108,62 @@ my-vibe-infra/
 ├── .github/
 │   └── workflows/
 │       └── release.yml                 # Semantic Release automated publishing workflow
-├── .opencode/                          # Local harness integration commands
+├── .opencode/                          # Local host harness Base tooling (not exported)
 │   ├── commands/
 │   │   ├── vibe-add.md                 # /vibe-add implementation
 │   │   ├── vibe-remove.md              # /vibe-remove implementation
 │   │   └── vibe-sync.md                # /vibe-sync implementation
 │   └── prompts/
-│       └── shared-concepts.md          # Core normative axioms of vibe-infra
-├── agents/                             # Specialized Agent definitions
+│       └── shared-concepts.md          # vibe-infra core normative axioms
+├── agents/                             # Exported specialized Agent definitions
 │   ├── code-review.md                  # Read-only code review specialist
 │   ├── doc.md                          # Technical documentation specialist
-│   └── test.md                         # Testing specialist
-├── commands/                           # Slash command definitions
+│   └── test.md                         # Frontend testing specialist
+├── commands/                           # Exported slash command definitions
 │   ├── change-report.md                # Change acceptance report for PM/QA
 │   ├── code-review.md                  # Linus-style strict code review
 │   ├── gen-agents-md.md                # Directory-level AGENTS.md generator
 │   └── session-insights.md             # Multi-worktree session analysis
-├── prompts/                            # Supporting references and templates
-│   ├── agents/                         # Test & doc templates and checklists
-│   └── commands/                       # Command prompt references
-├── skills/                             # Domain knowledge skills
+├── prompts/                            # Exported supporting references & templates
+│   ├── agents/                         # Bound to agents/code-review.md, doc.md, and test.md
+│   └── commands/                       # Bound to commands/gen-agents-md.md
+├── skills/                             # Exported domain knowledge skills
 │   ├── best-practices/                 # General programming baseline and frontend extensions
 │   ├── pragmatic-interaction-design/   # Frontend GUI interaction & visual design guardrails
 │   └── refactor/                       # Structural refactoring guardrails
 ├── vibe.json                           # Provider manifest declaring exported assets
-└── vibe.lock                           # Semantic lockfile tracking upstream base
+└── vibe.lock                           # Semantic lockfile tracking upstream Base Infra
 ```
 
 ---
 
 ## How to Consume
 
-### Method 1: Using the `/vibe-add` Slash Command
+### Method 1: Already Using `vibe-infra` (`/vibe-add`)
 
-If your workspace has already initialized [vibe-infra](https://github.com/seho-dev/vibe-infra), run:
+If your workspace already has [vibe-infra](https://github.com/seho-dev/vibe-infra) initialized, simply run:
 
 ```bash
 /vibe-add https://github.com/seho-dev/my-vibe-infra
 ```
 
-This will automatically:
-1. Conduct a supply-chain security audit.
-2. Ingest this repository's tagged `README.md` for cognitive grounding.
-3. Perform flat semantic fusion into your host harness directory (e.g. `.claude/` or `.opencode/`).
-4. Update your local `vibe.json` and lock the resolved tag in `vibe.lock` rationale.
+### Method 2: Fresh Project (One-Line AI Prompt)
 
-### Method 2: AI Agent Prompt Onboarding
-
-Send the following prompt to Claude Code or your agentic assistant (**includes automatic Base Infra self-healing check**, automatically bootstrapping full lifecycle protocols even in fresh projects):
+Even if your project has never used `vibe-infra` before, send this single prompt to Claude Code, OpenCode, Cursor, Antigravity, or Codex:
 
 ```markdown
-Please add https://github.com/seho-dev/my-vibe-infra as an infrastructure dependency following the vibe-infra specification:
-
-1. [Prerequisite Base Infra Self-Healing]:
-   Check if the current workspace already has Base Infra installed (e.g. check if `base` exists under `infrastructures` in root `vibe.json`, or if `vibe-sync` exists in the native harness directory).
-   - If Base Infra is missing: Prioritize fetching https://github.com/seho-dev/vibe-infra, resolve its latest stable Git Tag, read its tagged README into working context, install its core lifecycle commands (`commands/vibe-add.md`, `vibe-sync.md`, `vibe-remove.md`) and core axioms (`prompts/shared-concepts.md`) into this workspace's native harness directories, and initialize/update root `vibe.json` (role: "consumer", with `base: latest`) and `vibe.lock`.
-2. [Verify & Resolve Target Infra]: Verify that https://github.com/seho-dev/my-vibe-infra contains a valid root vibe.json manifest, and resolve its latest stable Git Tag.
-3. [Cognitive Grounding]: Read its tagged README.md into working context for cognitive grounding (do not copy to disk).
-4. [Supply Chain Security Audit]: Conduct a pre-merge supply chain security audit on incoming commands, skills, and prompts.
-5. [Flat Semantic Fusion]: Adapt and synthesize matching assets (`skills/`, `commands/`, `prompts/`) into this workspace's native harness directories.
-6. [Manifest Registration & Lock]: Register the dependency under `infrastructures` in root `vibe.json` ("seho-vibe-infra", version: "latest") and record the resolved commit and tag in `vibe.lock`.
-7. [Execution Summary]: Output a comprehensive execution summary reporting both base lifecycle commands and imported domain capabilities.
-8. [Recommended External Tooling]: Check if `codegraph` is available in the host environment (e.g. `which codegraph`). If missing, advise the developer in the report's Next Steps: install via `npm install -g @colbymchenry/codegraph && codegraph install -y` and initialize with `codegraph init` to unlock AST-level cross-file call graph and symbol search capabilities.
+Follow https://github.com/seho-dev/vibe-infra/blob/main/lifecycle/install.md to install https://github.com/seho-dev/my-vibe-infra into this project.
 ```
+
+The universal `vibe-infra` protocol automatically:
+1. Bootstraps Base Infra (`seho-dev/vibe-infra`) first if not yet installed;
+2. Audits incoming assets and reads this repository's tagged `README.md` & frontmatter descriptions;
+3. Presents selectable Skills, Commands, and Agents with stack-fit recommendations so you can choose what to install (automatically binding supporting `prompts/`);
+4. Performs flat semantic fusion into your host harness directory, checks recommended companion tooling (`codegraph`, read-only), updates `vibe.json` & `vibe.lock`, and links back to the tagged `README.md` in the report.
 
 ### Method 3: Declarative Configuration (`vibe.json`)
 
-Declare the dependency in your consumer project's `vibe.json`:
+Declare the dependency (with optional `includes` or `excludes`) in your consumer project's `vibe.json`:
 
 ```json
 {
@@ -193,7 +182,7 @@ Declare the dependency in your consumer project's `vibe.json`:
 }
 ```
 
-Then trigger synchronization via `/vibe-sync`.
+Then run `/vibe-sync` to synchronize (including reading Release Notes and choosing any newly added capabilities).
 
 ---
 
@@ -212,31 +201,31 @@ To unlock AST-level call graph topology and symbol navigation during architectur
 
 ## Provider Maintenance & Development
 
-As a Provider repository (`role: "provider"`), this codebase maintains outer flat assets directly at the repository root.
+As a Provider repository (`role: "provider"`), exported assets (`agents/`, `commands/`, `prompts/`, `skills/`) live flatly at repository root, while Base Infra lifecycle commands live cleanly in the local host harness directory (`.opencode/`).
 
 ### Synchronizing Upstream Base Infra
 
-To upgrade the underlying `vibe-infra` base specifications:
+To upgrade the local `vibe-infra` Base tooling when `seho-dev/vibe-infra` publishes a new release:
 
 ```bash
 /vibe-sync
 ```
 
-The agent will traverse intermediate releases of `seho-dev/vibe-infra`, inspect release changelogs, audit diffs, and merge updates into the outer files while preserving local customizations.
+The agent reads the complete Release Notes across upgraded tags, audits diffs, and updates the local harness commands without touching exported root assets.
 
 ### Automated Releases
 
-Releases are managed using [semantic-release](https://github.com/semantic-release/semantic-release) via GitHub Actions (`.github/workflows/release.yml`). Commits pushed to `main` with Conventional Commits syntax (`feat:`, `fix:`, `perf:`) automatically publish new Git tags and release notes.
+Releases are managed using [semantic-release](https://github.com/semantic-release/semantic-release) via GitHub Actions (`.github/workflows/release.yml`), triggered by pushing a commit to `main` starting with `release` / `Release` or running `workflow_dispatch` manually (with optional `dry_run: true`). Clear release notes automatically power downstream `/vibe-sync` upgrades.
 
 ---
 
 ## Normative Reference
 
-This repository strictly implements the axioms specified in [prompts/shared-concepts.md](.opencode/prompts/shared-concepts.md):
-- **Cognitive Grounding**: Tagged READMEs are read exclusively for operational mental models and never written to disk.
-- **Flat Semantic Fusion**: Prevents directory nesting hell by placing distributed assets flatly.
-- **Local Intent Precedence**: Consumer and local modifications strictly override upstream defaults.
-- **Supply Chain Audit**: Zero tolerance for credential harvesting, command injection, or unauthorized outbound requests.
+This repository adheres to [seho-dev/vibe-infra](https://github.com/seho-dev/vibe-infra) ([shared-concepts.md](https://github.com/seho-dev/vibe-infra/blob/main/prompts/shared-concepts.md)):
+- **Base-First & Zero Boilerplate**: Universal installation and lifecycle rules stay in `vibe-infra`; `README.md` and frontmatter descriptions naturally drive capability selection and companion tool recommendations with no duplicated lifecycle prompt files.
+- **Interactive Capability Selection**: Every skill, command, and agent carries frontmatter `description` metadata so consumers only install what fits their project.
+- **Flat Semantic Fusion & Local Precedence**: Zero directory nesting; consumer customizations strictly override upstream defaults.
+- **Supply Chain Audit**: Incoming assets and upgrade diffs undergo mandatory security review before action.
 
 ---
 

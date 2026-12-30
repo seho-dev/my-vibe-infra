@@ -2,16 +2,17 @@
   "$schema": "https://raw.githubusercontent.com/seho-dev/vibe-infra/main/schema.json",
   "role": "provider",
   "name": "seho-vibe-infra",
+  "description": "Curated AI infrastructure provider for programming practices, code quality, interaction design, documentation, and testing.",
+  "includes": [
+    "skills/**/*.md",
+    "commands/**/*.md",
+    "agents/**/*.md",
+    "prompts/**"
+  ],
   "infrastructures": {
     "base": {
       "url": "https://github.com/seho-dev/vibe-infra",
       "version": "latest"
     }
-  },
-  "includes": [
-    "skills/**/*.md",
-    "commands/**/*.md",
-    "prompts/**/*.md",
-    "agents/**/*.md"
-  ]
+  }
 }
